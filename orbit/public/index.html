@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>AVA Orbit Observatory</title>
+	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.146/Build/Cesium/Widgets/widgets.css">
+</head>
+<body>
+	<header>
+		<div>
+			<p class="eyebrow">PUBLIC ORBITAL ELEMENTS</p>
+			<h1>AVA Orbit</h1>
+		</div>
+		<button id="refresh" type="button">Refresh catalogue</button>
+	</header>
+
+	<main>
+		<aside>
+			<label for="search">Search catalogue</label>
+			<input id="search" type="search" placeholder="Name or NORAD ID" autocomplete="off">
+			<div id="catalogue" class="catalogue" aria-live="polite"></div>
+		</aside>
+
+		<section class="observatory">
+			<div class="toolbar">
+				<button id="view2d" class="active" type="button">2D</button>
+				<button id="view3d" type="button">3D</button>
+				<button id="step-back" type="button" aria-label="Previous hour">−1 h</button>
+				<button id="play" type="button">Play</button>
+				<button id="step-forward" type="button" aria-label="Next hour">+1 h</button>
+				<button id="now" type="button">Now</button>
+				<button id="export" type="button">Export CSV</button>
+			</div>
+
+			<div id="map">
+				<canvas id="globe" width="900" height="520" aria-label="Two-dimensional orbital plot"></canvas>
+				<div id="cesiumContainer" hidden></div>
+				<div id="status" class="status"></div>
+			</div>
+
+			<div class="telemetry">
+				<div><span>UTC</span><strong id="utc">—</strong></div>
+				<div><span>Latitude</span><strong id="lat">—</strong></div>
+				<div><span>Longitude</span><strong id="lon">—</strong></div>
+				<div><span>Altitude</span><strong id="alt">—</strong></div>
+				<div><span>Velocity</span><strong id="velocity">—</strong></div>
+			</div>
+
+			<footer>
+				<span id="provenance"></span>
+				<span id="snapshot-date">Bundle dated: 2025-01-01 UTC</span>
+			</footer>
+		</section>
+	</main>
+
+	<script src="vendor/satellite.min.js"></script>
+	<script src="https://cesium.com/downloads/cesiumjs/releases/1.146/Build/Cesium/Cesium.js"></script>
+	<script type="module" src="app.js"></script>
+</body>
+</html>

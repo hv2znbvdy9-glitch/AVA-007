@@ -42,7 +42,9 @@
 		"node": "^20.19 || ^22.20 || ^24.12 || >=25"
 	},
 	"scripts": {
-		"test": "./scripts/test.sh"
+		"test": "./scripts/test.sh",
+		"orbit:start": "node orbit/server.js",
+		"orbit:test": "node --test orbit/test/*.test.js"
 	},
 	"files": [
 		"entrypoints",

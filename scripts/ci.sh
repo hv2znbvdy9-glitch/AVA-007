@@ -1,6 +1,8 @@
 #!/bin/bash
 set -ex
 
+npm run orbit:test
+
 # Set environment variable to have the AVA config skip watch mode tests.
 TEST_AVA_SKIP_WATCH_MODE=1 npx c8 --report=none npx test-ava
 
