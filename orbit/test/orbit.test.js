@@ -4,6 +4,7 @@ import test from 'node:test';
 
 import {
 	createPositionCsv,
+	isRefreshAllowed,
 	isSixDigitNoradId,
 	isWithinPropagationWindow,
 	tleEpochFromLine1,
@@ -27,6 +28,8 @@ test('invalid and stale catalogue data is rejected', () => {
 	assert.equal(isWithinPropagationWindow('2025-01-01T00:00:00.000Z', '2025-01-07T23:59:59.000Z'), true);
 	assert.equal(isWithinPropagationWindow('2025-01-01T00:00:00.000Z', '2025-01-08T00:00:00.001Z'), false);
 	assert.equal(isWithinPropagationWindow('invalid', '2025-01-01T00:00:00.000Z'), false);
+	assert.equal(isRefreshAllowed(1000, 1000 + ((2 * 60 * 60 * 1000) - 1)), false);
+	assert.equal(isRefreshAllowed(1000, 1000 + (2 * 60 * 60 * 1000)), true);
 });
 
 test('TLE epoch parsing and UTC serialization are deterministic', () => {
@@ -65,8 +68,9 @@ test('satellite propagation library is vendored and can deterministically propag
 	assert.equal(typeof satellite.propagate, 'function');
 	const satrec = satellite.twoline2satrec(line1, line2);
 	const position = satellite.propagate(satrec, new Date('2025-01-01T01:00:00.000Z'));
+	const repeated = satellite.propagate(satrec, new Date('2025-01-01T01:00:00.000Z'));
 	assert.equal(typeof position.position.x, 'number');
-	assert.equal(position.position.x, position.position.x);
+	assert.deepEqual(repeated.position, position.position);
 });
 
 test('loopback HTTP server serves the app and restricts paths', async t => {

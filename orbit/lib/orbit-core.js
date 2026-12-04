@@ -1,4 +1,5 @@
 export const PROPAGATION_WINDOW_DAYS = 7;
+export const REFRESH_LIMIT_MILLISECONDS = 2 * 60 * 60 * 1000;
 
 export const isSixDigitNoradId = value => /^\d{6}$/.test(String(value));
 
@@ -65,6 +66,13 @@ export const isWithinPropagationWindow = (epoch, target) => {
 
 	const difference = Math.abs(targetDate.valueOf() - epochDate.valueOf()) / 86_400_000;
 	return difference <= PROPAGATION_WINDOW_DAYS;
+};
+
+export const isRefreshAllowed = (lastAttempt, now = Date.now(), limit = REFRESH_LIMIT_MILLISECONDS) => {
+	const previous = Number(lastAttempt);
+	const current = Number(now);
+	return !Number.isFinite(previous) || previous === 0 || !Number.isFinite(current)
+		|| current - previous >= limit;
 };
 
 export const csvEscape = value => {

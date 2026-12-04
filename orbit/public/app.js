@@ -1,4 +1,4 @@
-import {isWithinPropagationWindow, toUtcIso} from '../lib/orbit-core.js';
+import {isRefreshAllowed, isWithinPropagationWindow, toUtcIso} from '../lib/orbit-core.js';
 
 const catalogueElement = document.querySelector('#catalogue');
 const searchElement = document.querySelector('#search');
@@ -15,7 +15,6 @@ let cesiumViewer;
 let cesiumEntities = [];
 
 const refreshKey = 'ava-orbit-last-refresh-attempt';
-const refreshLimitMilliseconds = 2 * 60 * 60 * 1000;
 
 const loadCatalogue = async () => {
 	const response = await fetch('/api/catalogue');
@@ -249,8 +248,9 @@ document.querySelector('#view3d').addEventListener('click', () => {
 document.querySelector('#refresh').addEventListener('click', async event => {
 	const previousAttempt = Number(localStorage.getItem(refreshKey) ?? 0);
 	const now = Date.now();
-	if (previousAttempt && now - previousAttempt < refreshLimitMilliseconds) {
-		const minutes = Math.ceil((refreshLimitMilliseconds - (now - previousAttempt)) / 60_000);
+	if (!isRefreshAllowed(previousAttempt, now)) {
+		const limit = 2 * 60 * 60 * 1000;
+		const minutes = Math.ceil((limit - (now - previousAttempt)) / 60_000);
 		event.currentTarget.textContent = `Retry in ${minutes} min`;
 		return;
 	}
