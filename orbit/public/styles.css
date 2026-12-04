@@ -1,0 +1,57 @@
+:root {
+	color-scheme: dark;
+	font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+	background: #07111f;
+	color: #d9e7f7;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+header {
+	height: 88px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 24px;
+	border-bottom: 1px solid #1d3552;
+	background: #091725;
+}
+h1 { margin: 2px 0 0; font-size: 28px; }
+.eyebrow { margin: 0; color: #69b7ff; font-size: 11px; letter-spacing: .16em; }
+button, input {
+	border: 1px solid #315678;
+	border-radius: 6px;
+	background: #0d2134;
+	color: inherit;
+}
+button { padding: 9px 12px; cursor: pointer; }
+button:hover, button.active { border-color: #69b7ff; background: #123451; }
+main { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: calc(100vh - 88px); }
+aside { padding: 16px; border-right: 1px solid #1d3552; }
+aside label { display: block; margin-bottom: 8px; color: #9fb4ca; }
+aside input { width: 100%; padding: 10px; }
+.catalogue { margin-top: 12px; display: grid; gap: 6px; }
+.station {
+	text-align: left;
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+}
+.station span:last-child { color: #8da7bf; font-variant-numeric: tabular-nums; }
+.observatory { min-width: 0; display: grid; grid-template-rows: auto minmax(420px, 1fr) auto auto; }
+.toolbar { display: flex; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #1d3552; }
+#map { position: relative; min-height: 420px; background: radial-gradient(circle at 50% 45%, #102c48, #07111f 72%); }
+#globe, #cesiumContainer { width: 100%; height: 100%; position: absolute; inset: 0; }
+#cesiumContainer { background: #07111f; }
+.status { position: absolute; right: 12px; bottom: 12px; max-width: 380px; padding: 8px 10px; border-radius: 6px; background: #07111fd9; color: #a9bdd1; }
+.telemetry { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid #1d3552; }
+.telemetry div { padding: 12px 16px; border-right: 1px solid #1d3552; }
+.telemetry span { display: block; color: #829aae; font-size: 12px; }
+.telemetry strong { display: block; margin-top: 5px; font-size: 14px; font-variant-numeric: tabular-nums; }
+footer { display: flex; justify-content: space-between; gap: 16px; padding: 10px 16px; color: #829aae; font-size: 12px; }
+@media (max-width: 800px) {
+	main { grid-template-columns: 1fr; }
+	aside { border-right: 0; border-bottom: 1px solid #1d3552; max-height: 260px; overflow: auto; }
+	.observatory { grid-template-rows: auto 420px auto auto; }
+	.telemetry { grid-template-columns: repeat(2, 1fr); }
+}

@@ -8,6 +8,7 @@ const disabledAvaRules = Object.fromEntries(Object.keys(pluginAva.configs['flat/
 const xoConfig = [
 	{
 		ignores: [
+			'orbit/public/**',
 			'test/line-numbers/fixtures/line-numbers.js',
 			'test-tap/fixture/snapshots/test-sourcemaps/build/**',
 			'test-tap/fixture/report/edgecases/ast-syntax-error.cjs',
